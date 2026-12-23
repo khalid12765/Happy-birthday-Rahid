@@ -130,6 +130,138 @@
       box-shadow: 0 0 12px rgba(244, 63, 94, 0.65);
     }
 
+    /* Birthday Cake + Blow Animation */
+    .cake-wrap {
+      margin-top: 20px;
+      padding: 18px 12px 16px;
+      border-radius: 18px;
+      background: rgba(2, 6, 23, 0.55);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      user-select: none;
+      position: relative;
+      overflow: hidden;
+    }
+    .cake {
+      position: relative;
+      width: 140px;
+      margin: 34px auto 10px;
+    }
+    .candle {
+      position: relative;
+      width: 12px;
+      height: 30px;
+      margin: 0 auto -2px;
+      border-radius: 4px 4px 0 0;
+      background: repeating-linear-gradient(45deg, #f43f5e, #f43f5e 4px, #fff 4px, #fff 8px);
+    }
+    .flame {
+      position: absolute;
+      top: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 13px;
+      height: 20px;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      background: radial-gradient(circle at 50% 70%, #fef08a, #f97316 70%, #ef4444);
+      box-shadow: 0 0 14px #fb923c, 0 0 26px #facc15;
+      animation: flicker 0.22s infinite alternate;
+      transition: opacity 0.25s ease;
+    }
+    .blow-wind {
+      position: absolute;
+      top: -24px;
+      left: -48px;
+      width: 52px;
+      height: 24px;
+      border-radius: 999px;
+      border-top: 2px solid rgba(186, 230, 253, 0.85);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .smoke {
+      position: absolute;
+      top: -24px;
+      left: 50%;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(226, 232, 240, 0.75);
+      transform: translateX(-50%);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .cake.blowing .flame {
+      animation: blowOut 0.45s ease forwards;
+    }
+    .cake.blowing .blow-wind {
+      animation: windGust 0.55s ease-out forwards;
+    }
+    .cake.blown .flame {
+      opacity: 0;
+      animation: none;
+    }
+    .cake.blown .smoke {
+      animation: smokeRise 1.6s ease-out forwards;
+    }
+
+    @keyframes flicker {
+      from { transform: translateX(-50%) scale(1) rotate(-3deg); }
+      to { transform: translateX(-50%) scale(1.08) rotate(4deg); }
+    }
+    @keyframes blowOut {
+      0% { transform: translateX(-50%) scale(1.1) rotate(0deg); opacity: 1; }
+      55% { transform: translateX(32px) scale(0.7, 0.45) rotate(55deg); opacity: 0.75; }
+      100% { transform: translateX(58px) scale(0.1) rotate(75deg); opacity: 0; }
+    }
+    @keyframes windGust {
+      0% { opacity: 0; transform: translateX(0) scaleX(0.6); }
+      35% { opacity: 1; transform: translateX(46px) scaleX(1.2); }
+      100% { opacity: 0; transform: translateX(108px) scaleX(0.7); }
+    }
+    @keyframes smokeRise {
+      0% { opacity: 0.75; transform: translate(-50%, 0) scale(0.6); }
+      50% { opacity: 0.45; transform: translate(-25%, -26px) scale(1.5); }
+      100% { opacity: 0; transform: translate(12px, -54px) scale(2.2); }
+    }
+
+    .layer-top {
+      height: 30px;
+      border-radius: 14px 14px 6px 6px;
+      background: linear-gradient(180deg, #fb7185, #e11d48);
+      box-shadow: inset 0 -4px 0 rgba(0,0,0,0.18);
+    }
+    .layer-bottom {
+      height: 38px;
+      margin-top: 2px;
+      border-radius: 8px 8px 14px 14px;
+      background: linear-gradient(180deg, #92400e, #78350f);
+      border-top: 4px solid #fde68a;
+    }
+    .plate {
+      width: 164px;
+      height: 10px;
+      margin: 2px auto 0;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #64748b, #e2e8f0, #64748b);
+    }
+    .cake-hint {
+      margin-top: 10px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .blow-btn {
+      margin-top: 10px;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
     /* Photo Frame */
     .photo-box {
       border-radius: 18px;
@@ -253,6 +385,20 @@
           <div class="day">28</div><div class="day">29</div><div class="day">30</div><div class="day">31</div>
         </div>
       </div>
+
+      <div class="cake-wrap" onclick="toggleCake()">
+        <div class="cake" id="cake">
+          <div class="blow-wind"></div>
+          <div class="smoke"></div>
+          <div class="candle"><div class="flame"></div></div>
+          <div class="layer-top"></div>
+          <div class="layer-bottom"></div>
+          <div class="plate"></div>
+        </div>
+        <div class="cake-hint" id="cakeHint">মোমবাতি জ্বলছে — ফুঁ দিয়ে নেভাতে ট্যাপ করো 🎂</div>
+        <button type="button" class="blow-btn" id="blowBtn" onclick="event.stopPropagation(); toggleCake();">💨 ফুঁ দাও</button>
+      </div>
+
       <button class="btn btn-outline" onclick="go(0)">← Back</button>
       <button class="btn" onclick="go(2)">Next →</button>
     </section>
@@ -268,8 +414,6 @@
 
     <!-- 03 -->
     <section class="slide">
-      <h2>Official Wish Card</h2>
-      <p class="sub">মন থেকে (আর একটু রোস্ট মিলিয়ে) লেখা কার্ড।</p>
       <div class="wish-card">happy birthday my dear MC friend.
 Tor moto Mc ami life e 2 ta Dekhi nai..tui sala eto jaruya amk kothay kothay bash dis amr pichon kivabe mara jay sei dhanday thakis..eto kichu korar poreo tui amr onk kaser ekta friend..dowa kori ekhn jevabe mara khacchis life e oivabe jeno future eo khais..sob sese tor bou k i love you..treat dibi na jani tai eivabe wish korlam..jodi treat dis tahole valo ekta wish korbo..
         <div class="sign">— খালিদ মাহমুদ</div>
@@ -298,10 +442,40 @@ Tor moto Mc ami life e 2 ta Dekhi nai..tui sala eto jaruya amk kothay kothay bas
   <script>
     const slides = document.querySelectorAll('.slide');
     const dots = document.querySelectorAll('.step-dot');
+    let isBlown = false;
+
     function go(i) {
       slides.forEach((s, idx) => s.classList.toggle('active', idx === i));
       dots.forEach((d, idx) => d.classList.toggle('active', idx === i));
     }
+
+    function toggleCake() {
+      const cake = document.getElementById('cake');
+      const hint = document.getElementById('cakeHint');
+      const btn = document.getElementById('blowBtn');
+
+      if (!isBlown) {
+        cake.classList.remove('blown');
+        cake.classList.add('blowing');
+        btn.disabled = true;
+        hint.textContent = 'ফুঁ দেওয়া হচ্ছে... 💨';
+
+        setTimeout(() => {
+          cake.classList.remove('blowing');
+          cake.classList.add('blown');
+          isBlown = true;
+          btn.disabled = false;
+          btn.textContent = '🔥 আবার জ্বালাও';
+          hint.textContent = 'মোমবাতি নিভে গেছে! উইশ করো ✨';
+        }, 520);
+      } else {
+        cake.classList.remove('blown', 'blowing');
+        isBlown = false;
+        btn.textContent = '💨 ফুঁ দাও';
+        hint.textContent = 'মোমবাতি জ্বলছে — ফুঁ দিয়ে নেভাতে ট্যাপ করো 🎂';
+      }
+    }
+
     function pop(slot, msg) {
       if (slot.dataset.done) return;
       slot.dataset.done = '1';
