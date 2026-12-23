@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Rahid 🎂</title>
+  <style>
+    :root {
+      --bg: #070d1a;
+      --card: rgba(15, 23, 42, 0.82);
+      --border: rgba(148, 163, 184, 0.2);
+      --accent: #38bdf8;
+      --accent2: #f43f5e;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #172554 0%, var(--bg) 72%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 18px 14px 44px;
+      overflow-x: hidden;
+    }
+
+    /* Top Progress Bar (00 - 07) */
+    .topbar {
+      display: flex;
+      gap: 6px;
+      background: rgba(2, 6, 23, 0.78);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 999px;
+      backdrop-filter: blur(10px);
+      margin-bottom: 22px;
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .step-dot {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+    .step-dot.active {
+      background: linear-gradient(135deg, var(--accent), #818cf8);
+      color: #020617;
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.55);
+    }
+
+    .card {
+      width: 100%;
+      max-width: 430px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 26px 20px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      text-align: center;
+      animation: fadeIn 0.35s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .slide { display: none; }
+    .slide.active { display: block; }
+
+    h1 { font-size: 1.65rem; margin-bottom: 8px; }
+    h2 { font-size: 1.35rem; margin-bottom: 8px; }
+    p.sub { color: var(--muted); font-size: 0.92rem; margin-bottom: 18px; line-height: 1.5; }
+
+    .btn {
+      margin-top: 20px;
+      background: linear-gradient(135deg, var(--accent), #818cf8);
+      color: #020617;
+      border: none;
+      padding: 11px 24px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      margin-right: 8px;
+    }
+
+    /* Calendar */
+    .calendar {
+      background: rgba(2, 6, 23, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+    }
+    .cal-head-title { color: var(--accent); font-weight: 700; letter-spacing: 1.2px; margin-bottom: 12px; }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      font-size: 0.82rem;
+    }
+    .dow { color: var(--muted); font-weight: 600; padding-bottom: 4px; }
+    .day { padding: 7px 0; border-radius: 50%; color: #cbd5e1; }
+    .day.mark {
+      background: linear-gradient(135deg, var(--accent2), #be123c);
+      color: #fff;
+      font-weight: 700;
+      box-shadow: 0 0 12px rgba(244, 63, 94, 0.65);
+    }
+
+    /* Photo / Frame */
+    .dashed-box {
+      border: 2px dashed rgba(148, 163, 184, 0.45);
+      border-radius: 18px;
+      padding: 18px;
+      background: rgba(2, 6, 23, 0.55);
+      min-height: 190px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .dashed-box img {
+      width: 100%;
+      max-height: 240px;
+      object-fit: cover;
+      border-radius: 12px;
+      display: none;
+    }
+
+    /* Wish Card */
+    .wish-card {
+      background: linear-gradient(180deg, rgba(30, 41, 59, 0.92), rgba(15, 23, 42, 0.96));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 20px;
+      padding: 22px 18px;
+      text-align: left;
+      line-height: 1.75;
+      font-size: 0.96rem;
+      white-space: pre-line;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+    }
+    .sign {
+      margin-top: 16px;
+      text-align: right;
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 1.02rem;
+    }
+
+    /* Balloons */
+    .balloons {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px 10px;
+      margin-top: 12px;
+    }
+    .slot {
+      min-height: 112px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .balloon {
+      width: 64px;
+      height: 78px;
+      border-radius: 50% 50% 45% 45%;
+      cursor: pointer;
+      position: relative;
+      animation: float 2.8s ease-in-out infinite;
+      box-shadow: inset -8px -10px 16px rgba(0,0,0,0.35);
+    }
+    .balloon::after {
+      content: '';
+      position: absolute;
+      bottom: -20px;
+      left: 50%;
+      width: 1px;
+      height: 20px;
+      background: rgba(255,255,255,0.35);
+    }
+    .b1 { background: radial-gradient(circle at 30% 30%, #7dd3fc, #0284c7); }
+    .b2 { background: radial-gradient(circle at 30% 30%, #fda4af, #e11d48); }
+    .b3 { background: radial-gradient(circle at 30% 30%, #c4b5fd, #6d28d9); }
+    .b4 { background: radial-gradient(circle at 30% 30%, #6ee7b7, #059669); }
+    .b5 { background: radial-gradient(circle at 30% 30%, #fcd34d, #d97706); }
+    .b6 { background: radial-gradient(circle at 30% 30%, #93c5fd, #2563eb); }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    .pop-msg {
+      background: #f8fafc;
+      color: #0f172a;
+      padding: 9px 7px;
+      border-radius: 12px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .mini-list {
+      text-align: left;
+      background: rgba(2, 6, 23, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      line-height: 1.8;
+      font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar" id="topbar">
+    <div class="step-dot active" onclick="go(0)">00</div>
+    <div class="step-dot" onclick="go(1)">01</div>
+    <div class="step-dot" onclick="go(2)">02</div>
+    <div class="step-dot" onclick="go(3)">03</div>
+    <div class="step-dot" onclick="go(4)">04</div>
+    <div class="step-dot" onclick="go(5)">05</div>
+    <div class="step-dot" onclick="go(6)">06</div>
+    <div class="step-dot" onclick="go(7)">07</div>
+  </div>
+
+  <main class="card">
+    <!-- 00 -->
+    <section class="slide active">
+      <div style="font-size: 3rem; margin-bottom: 8px;">🔥</div>
+      <h1>Rahid — Special Release</h1>
+      <p class="sub">আজকে তোর দিন। GitHub-এ পাবলিক রেপো খুলে একটু স্পেশালভাবেই উইশ করলাম।</p>
+      <button class="btn" onclick="go(1)">Open →</button>
+    </section>
+
+    <!-- 01 -->
+    <section class="slide">
+      <h2>Mark It Forever</h2>
+      <p class="sub">আজকের দিনটা ক্যালেন্ডারে লাল দাগ দিয়ে সেভ থাকুক।</p>
+      <div class="calendar">
+        <div class="cal-head-title">DECEMBER 2026</div>
+        <div class="cal-grid">
+          <div class="dow">S</div><div class="dow">M</div><div class="dow">T</div>
+          <div class="dow">W</div><div class="dow">T</div><div class="dow">F</div><div class="dow">S</div>
+          <div></div><div></div>
+          <div class="day">1</div><div class="day">2</div><div class="day">3</div><div class="day">4</div><div class="day">5</div><div class="day">6</div>
+          <div class="day">7</div><div class="day">8</div><div class="day">9</div><div class="day">10</div><div class="day">11</div><div class="day">12</div><div class="day">13</div>
+          <div class="day">14</div><div class="day">15</div><div class="day">16</div><div class="day">17</div><div class="day">18</div><div class="day">19</div><div class="day">20</div>
+          <div class="day">21</div><div class="day">22</div><div class="day mark">23</div><div class="day">24</div><div class="day">25</div><div class="day">26</div><div class="day">27</div>
+          <div class="day">28</div><div class="day">29</div><div class="day">30</div><div class="day">31</div>
+        </div>
+      </div>
+      <button class="btn btn-outline" onclick="go(0)">← Back</button>
+      <button class="btn" onclick="go(2)">Next →</button>
+    </section>
+
+    <!-- 02 -->
+    <section class="slide">
+      <h2>Memory Frame</h2>
+      <p class="sub">রেপোতে <code>photo.jpg</code> রাখলে এখানে অটো দেখাবে।</p>
+      <div class="dashed-box">
+        <img id="rahidPhoto" src="photo.jpg" alt="Rahid" onload="this.style.display='block'; document.getElementById('phText').style.display='none';" />
+        <div id="phText" style="color: var(--muted); font-size: 0.9rem;">📷 <code>photo.jpg</code> দিলে রাহিদের ছবি এখানে আসবে</div>
+      </div>
+      <button class="btn btn-outline" onclick="go(1)">← Back</button>
+      <button class="btn" onclick="go(3)">Next →</button>
+    </section>
+
+    <!-- 03 -->
+    <section class="slide">
+      <h2>Official Wish Card</h2>
+      <p class="sub">মন থেকে (আর একটু রোস্ট মিলিয়ে) লেখা কার্ড।</p>
+      <div class="wish-card">happy birthday my dear MC friend.
+Tor moto Mc ami life e 2 ta Dekhi nai..tui sala eto jaruya amk kothay kothay bash dis amr pichon kivabe mara jais sei dhanday thakis..eto kichu korar poreo tui amr onk kaser ekta friend..dowa kori ekhn jevabe mara khacchis life e oivabe jeno future eo khais..sob sese tor bou k i love you..treat dibi na jani tai eivabe wish korlam..jodi treat dis tahole valo ekta wish korbo..
+        <div class="sign">— খালিদ মাহমুদ</div>
+      </div>
+      <button class="btn btn-outline" onclick="go(2)">← Back</button>
+      <button class="btn" onclick="go(4)">Next →</button>
+    </section>
+
+    <!-- 04 -->
+    <section class="slide">
+      <h2>Six Little Wishes 🎈</h2>
+      <p class="sub">প্রতিটা বেলুনে ট্যাপ করে ফাটাও।</p>
+      <div class="balloons">
+        <div class="slot" onclick="pop(this, 'আরও বড় বাঁশ খাওয়ার প্রস্তুতি নে 🎋')"><div class="balloon b1"></div></div>
+        <div class="slot" onclick="pop(this, 'বউয়ের কাছে স্যালারি ঠিক রাখিস 🫡')"><div class="balloon b2"></div></div>
+        <div class="slot" onclick="pop(this, 'ট্রিট দিলে আপডেট পাবি 🍕')"><div class="balloon b3"></div></div>
+        <div class="slot" onclick="pop(this, 'জারুয়ামি একটু কমা, ভাই 🤡')"><div class="balloon b4"></div></div>
+        <div class="slot" onclick="pop(this, 'সুস্থ থাক, দোস্ত 💪')"><div class="balloon b5"></div></div>
+        <div class="slot" onclick="pop(this, 'সব প্ল্যান সাকসেস হোক 🚀')"><div class="balloon b6"></div></div>
+      </div>
+      <button class="btn btn-outline" onclick="go(3)">← Back</button>
+      <button class="btn" onclick="go(5)">Next →</button>
+    </section>
+
+    <!-- 05 -->
+    <section class="slide">
+      <h2>Patch Notes</h2>
+      <p class="sub">রাহিদের নতুন ভার্সনে যা যা থাকছে:</p>
+      <div class="mini-list">
+        • <b>Friend Level:</b> Max (বিরক্ত করার ক্ষমতা ১০০%)<br>
+        • <b>Treat Status:</b> Pending / Denied<br>
+        • <b>Backup Support:</b> খালিদ মাহমুদ (Always)
+      </div>
+      <button class="btn btn-outline" onclick="go(4)">← Back</button>
+      <button class="btn" onclick="go(6)">Next →</button>
+    </section>
+
+    <!-- 06 -->
+    <section class="slide">
+      <h2>Treat Terms</h2>
+      <p class="sub">চুক্তি খুব সিম্পল—</p>
+      <div class="mini-list">
+        ট্রিট দিলে <b>v2.0 Clean Wish</b> ডিপ্লয় হবে। না দিলে এই রোস্ট ভার্সনই ফরএভার লাইভ থাকবে।
+      </div>
+      <button class="btn btn-outline" onclick="go(5)">← Back</button>
+      <button class="btn" onclick="go(7)">Next →</button>
+    </section>
+
+    <!-- 07 -->
+    <section class="slide">
+      <div style="font-size: 3rem; margin-bottom: 8px;">🎉</div>
+      <h2>Done!</h2>
+      <p class="sub">আবার প্রথম থেকে দেখতে চাইলে Replay চাপো।</p>
+      <button class="btn btn-outline" onclick="go(0)">Replay ↻</button>
+    </section>
+  </main>
+
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    const dots = document.querySelectorAll('.step-dot');
+    function go(i) {
+      slides.forEach((s, idx) => s.classList.toggle('active', idx === i));
+      dots.forEach((d, idx) => d.classList.toggle('active', idx === i));
+    }
+    function pop(slot, msg) {
+      if (slot.dataset.done) return;
+      slot.dataset.done = '1';
+      slot.innerHTML = `<div class="pop-msg">${msg}</div>`;
+    }
+  </script>
+</body>
+</html>
